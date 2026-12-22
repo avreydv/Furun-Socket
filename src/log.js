@@ -49,6 +49,15 @@ const write = (level, args) => {
   stream.write(line)
 }
 
+const BANNER = String.raw`
+888~~                                                        d8  
+888___ 888  888 888-~\ 888  888 888-~88e             d88~\ _d88__
+888    888  888 888    888  888 888  888            C888    888  
+888    888  888 888    888  888 888  888             Y88b   888  
+888    888  888 888    888  888 888  888 d88b         888D  888  
+888    "88_-888 888    "88_-888 888  888 Y88P       \_88P   "88_/  
+`
+
 const logger = {
   levels: [...Object.keys(colors), 'silent'],
   level: () => current,
@@ -67,16 +76,8 @@ const logger = {
     const line = String(text ?? '').replace(/\s+/g, ' ').trim()
     if (line) write('send', [line])
   },
-  banner(name) {
-    const inner = 35
-    const pad = (text) => text + ' '.repeat(Math.max(0, inner - text.length))
-    const line = (text) => `\x1b[36m|${pad(text)}|\x1b[0m`
-    process.stdout.write(`\x1b[36m+${'-'.repeat(inner)}+\x1b[0m\n`)
-    process.stdout.write(`${line('')}\n`)
-    process.stdout.write(`${line(`  ${name}`)}\n`)
-    process.stdout.write(`${line('  WhatsApp bot | Baileys | Node.js')}\n`)
-    process.stdout.write(`${line('')}\n`)
-    process.stdout.write(`\x1b[36m+${'-'.repeat(inner)}+\x1b[0m\n`)
+  banner() {
+    process.stdout.write(`\x1b[36m${BANNER}\x1b[0m\n`)
   }
 }
 
