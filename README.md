@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/furun-socket.svg" alt="Furun Socket banner" width="100%">
+</p>
+
 # Furun Socket
 
 Furun Socket is a lightweight WhatsApp automation bot built with Node.js and Baileys. It connects to WhatsApp through a linked account, loads commands from the `src/plugins` folder, and stores basic user and group statistics in local JSON files.
