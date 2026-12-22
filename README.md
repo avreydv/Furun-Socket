@@ -1,21 +1,21 @@
 # Furun Socket
 
-WhatsApp automation bot built with Node.js and Baileys. Furun Socket is a lightweight, plugin-based WhatsApp bot with sticker tools, owner controls, and simple JSON storage.
+Furun Socket is a lightweight WhatsApp automation bot built with Node.js and Baileys. It connects to WhatsApp through a linked account, loads commands from a plugin folder, and stores user and group statistics in simple JSON files.
 
 ## Features
 
-- WhatsApp connection via Baileys with QR login and auto reconnect
-- Plugin system with hot reload
-- Built-in commands: menu, ping, status, owner, sticker, brat, dm, log
-- Sticker generator from image or video with audio support
-- Simple JSON-based user and group data store
-- INI configuration via `settings.ini`
+- Connects to WhatsApp using Baileys with QR code login and automatic reconnect.
+- Plugin based command system with hot reload support.
+- Built-in commands for menu, ping, status, owner info, stickers, and brat stickers.
+- Converts images and videos into WhatsApp stickers, including animated stickers with audio.
+- Stores user and group data as local JSON files.
+- Configured through a simple INI file.
 
 ## Requirements
 
-- Node.js >= 20
+- Node.js 20 or newer
 - npm
-- A WhatsApp account to link
+- A WhatsApp account to link with the bot
 
 ## Installation
 
@@ -26,54 +26,76 @@ npm install
 npm start
 ```
 
-Scan the QR code shown in the terminal to connect the bot.
+On first run, a QR code appears in the terminal. Scan it from WhatsApp under Linked Devices to log the bot in. The login session is saved in the `auth` folder, and the bot reconnects automatically if the connection drops.
 
 ## Configuration
 
-Edit `settings.ini`:
+Bot settings live in `settings.ini`. The table below lists every available key.
 
 | Key | Description | Default |
 | --- | --- | --- |
 | `bot-name` | Bot display name | `Furun St.` |
 | `prefix` | Command prefix | `.` |
-| `log-level` | Log level (`debug`, `info`, `notice`, `warn`, `error`, `silent`) | `info` |
-| `allow-double-arrow` | Add forwarded metadata on replies | `true` |
+| `log-level` | Log level: `debug`, `info`, `notice`, `warn`, `error`, or `silent` | `info` |
+| `allow-double-arrow` | Add forwarded metadata to bot replies | `true` |
 | `channel-link` | WhatsApp channel link | empty |
 | `channel-name` | Channel display name | empty |
-| `dm-only` | Only respond to owner in groups | `true` |
+| `dm-only` | Only respond to owner in group chats | `true` |
 | `sticker-animated` | Keep animated stickers as-is | `true` |
-| `owner` | Owner phone number, digits only | empty |
+| `owner` | Owner phone number in international format, digits only | empty |
 
-Set the owner phone number in `settings.ini` before starting the bot. Owner can also update it from WhatsApp with `.owner set <number>`.
+Set `owner` in `settings.ini` before starting the bot. The owner can also update it from WhatsApp with `.owner set <number>`.
 
 ## Commands
 
 | Command | Description |
 | --- | --- |
-| `.menu`, `.help` | Show available commands |
+| `.menu`, `.help` | Show all available commands |
 | `.ping`, `.p` | Check response time |
 | `.status` | Show system and network status |
 | `.owner` | Show owner contact |
-| `.owner set <number>` | Set owner number (owner only) |
-| `.s`, `.sticker` | Convert image or video to sticker |
-| `.brat <text>` | Create brat sticker |
-| `.dm on\|off` | Toggle group responses (owner only) |
-| `.log all\|on\|off` | Set log level (owner only) |
+| `.owner set <number>` | Update owner number (owner only) |
+| `.s`, `.sticker` | Convert an image or video into a sticker |
+| `.brat <text>` | Create a brat style sticker |
+| `.dm on`, `.dm off` | Enable or disable group responses (owner only) |
+| `.log all`, `.log on`, `.log off` | Change log level (owner only) |
 
 ## Project Structure
 
 ```
-.
-├── assets/              # Sticker, audio, and icon assets
-├── src/
-│   ├── handlers/        # Message handler and plugin registry
-│   ├── lib/             # Helper modules
-│   └── plugins/         # Bot commands
-├── config.js            # Settings loader
-├── index.js             # Bot entry point
-└── settings.ini         # Bot configuration
+assets/          Static files used by the bot
+src/handlers/    Message handling and plugin loading
+src/lib/         Shared helper modules
+src/plugins/     Command implementations
+config.js        Settings loader
+index.js         Bot entry point
+settings.ini     Bot configuration
 ```
+
+## Data and Session
+
+- `auth/` stores the WhatsApp login session. Keep this folder private and never commit or share it.
+- `data/` stores user and group statistics created by the bot.
+- `node_modules/` contains installed dependencies.
+
+The `auth`, `data`, and `node_modules` folders are listed in `.gitignore`.
+
+## Custom Plugins
+
+Add a new command by creating a file inside `src/plugins/`. Each plugin exports a `command` list and a `run` function:
+
+```js
+export default {
+  name: 'example',
+  command: ['example'],
+  run: async ({ reply }) => {
+    await reply('Hello from example plugin')
+  }
+}
+```
+
+Plugins are loaded automatically at startup and reloaded when the file changes.
 
 ## License
 
-ISC - see [LICENSE](LICENSE)
+ISC. See the [LICENSE](LICENSE) file for details.
