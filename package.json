@@ -1,0 +1,35 @@
+{
+  "name": "furun-st",
+  "version": "1.0.0",
+  "description": "WhatsApp automation bot built with Baileys",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "whatsapp",
+    "bot",
+    "baileys",
+    "automation"
+  ],
+  "author": "avreydv",
+  "license": "ISC",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/avreydv/Furun-Socket.git"
+  },
+  "homepage": "https://github.com/avreydv/Furun-Socket#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "baileys": "^7.1.0",
+    "chokidar": "^6.0.0",
+    "qrcode-terminal": "^0.12.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "ffmpeg-static": "^5.3.0"
+  }
+}
